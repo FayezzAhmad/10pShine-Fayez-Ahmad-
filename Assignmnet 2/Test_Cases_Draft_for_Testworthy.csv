@@ -1,0 +1,129 @@
+﻿Test Case ID,Test Suite,Test Scenario,Preconditions,Test Steps,Expected Result,Priority,Test Type,Functional Requirement,Related NFR,Status
+TC-REG-01,User Registration and Login,Register a new customer with valid details,User is not logged in. Email testuser01@example.com is not already registered.,"1. Open the Online Book Store home page.
+2. Click the Register (Sign Up) link.
+3. Enter Full Name: Ali Khan.
+4. Enter Email: testuser01@example.com.
+5. Enter Password: Test@1234.
+6. Click the Register button.",The account is created and a success message is shown. The user is redirected to the login page (or logged in). The user can later log in with the same email and password.,High,"Smoke, Regression, Automation Candidate",FR-01,,Not Executed
+TC-REG-02,User Registration and Login,Register with an email address that is already registered,An account already exists for testuser01@example.com.,"1. Open the registration page.
+2. Enter Full Name: Sara Ahmed.
+3. Enter Email: testuser01@example.com.
+4. Enter Password: Test@1234.
+5. Click the Register button.",Registration is rejected with a clear message that the email is already registered. No second account is created.,High,"Negative, Regression",FR-01,,Not Executed
+TC-REG-03,User Registration and Login,Register with an invalid email format,User is not logged in.,"1. Open the registration page.
+2. Enter Full Name: Ali Khan.
+3. Enter Email: testuser01.example.com (no @ symbol).
+4. Enter Password: Test@1234.
+5. Click the Register button.",An email format validation error is shown. No account is created.,Medium,Negative,FR-01,,Not Executed
+TC-REG-04,User Registration and Login,Register with a weak or too short password,User is not logged in. Email testuser02@example.com is not registered.,"1. Open the registration page.
+2. Enter Full Name: Ali Khan.
+3. Enter Email: testuser02@example.com.
+4. Enter Password: 123.
+5. Click the Register button.",Registration is rejected and a message explains the password requirements. No account is created.,High,"Negative, Automation Candidate",FR-01,,Not Executed
+TC-REG-05,User Registration and Login,Register with all mandatory fields left empty,User is not logged in.,"1. Open the registration page.
+2. Leave Full Name, Email and Password empty.
+3. Click the Register button.",Validation messages are shown next to each required field. No account is created.,Medium,Negative,FR-01,,Not Executed
+TC-LOG-01,User Registration and Login,Log in with a valid email and password,A registered account exists (testuser01@example.com / Test@1234). User is logged out.,"1. Open the Online Book Store home page.
+2. Click the Login link.
+3. Enter Email: testuser01@example.com.
+4. Enter Password: Test@1234.
+5. Click the Login button.",The user is logged in and taken to the home page (or account page). The user's name or a Logout option is visible.,High,"Smoke, Regression, Automation Candidate",FR-02,,Not Executed
+TC-LOG-02,User Registration and Login,Log in with a valid email and a wrong password,A registered account exists for testuser01@example.com. User is logged out.,"1. Open the login page.
+2. Enter Email: testuser01@example.com.
+3. Enter Password: Wrong@999.
+4. Click the Login button.",Login is rejected with a general message such as 'Invalid email or password'. The user stays on the login page and is not logged in.,High,"Negative, Regression, Automation Candidate",FR-02,,Not Executed
+TC-LOG-03,User Registration and Login,Log in with an email that is not registered,User is logged out. No account exists for unknown.user@example.com.,"1. Open the login page.
+2. Enter Email: unknown.user@example.com.
+3. Enter Password: Test@1234.
+4. Click the Login button.",Login is rejected with the same general error message as a wrong password. The message does not reveal whether the email exists.,Medium,Negative,FR-02,,Not Executed
+TC-LOG-04,User Registration and Login,Log in with empty email and password fields,User is logged out.,"1. Open the login page.
+2. Leave Email and Password empty.
+3. Click the Login button.",Validation messages are shown for the empty fields. No login is attempted.,Medium,Negative,FR-02,,Not Executed
+TC-LOG-05,User Registration and Login,Log out and confirm the session has ended,User is logged in.,"1. Click the Logout option.
+2. Click the browser Back button.
+3. Try to open the cart or checkout page.","The user is logged out and redirected to the home or login page. Going Back does not show a logged-in account page, and the user must log in again to check out.",Medium,Regression,FR-02,NFR-03,Not Executed
+TC-CAT-01,Book Catalogue and Search,Browse the book catalogue,The catalogue contains sample books.,"1. Open the Online Book Store home page.
+2. Click the Books (Catalogue) link.","A list of books is displayed. Each book shows at least its title, author and price.",High,"Smoke, Regression",FR-03,,Not Executed
+TC-CAT-02,Book Catalogue and Search,Browse books by category,The catalogue contains books in more than one category (for example Fiction and Technology).,"1. Open the book catalogue.
+2. Select the category Fiction.",Only books belonging to the Fiction category are displayed.,Medium,Regression,FR-03,,Not Executed
+TC-CAT-03,Book Catalogue and Search,Search for a book by its exact title,The book 'Clean Code' exists in the catalogue.,"1. Open the home page.
+2. Click the search box.
+3. Type: Clean Code.
+4. Press Enter or click the Search button.",The search results include the book 'Clean Code'.,High,"Smoke, Regression, Automation Candidate",FR-03,NFR-02,Not Executed
+TC-CAT-04,Book Catalogue and Search,Search for books by author name,The catalogue contains at least one book by Robert Martin.,"1. Open the home page.
+2. Type: Robert Martin in the search box.
+3. Press Enter or click the Search button.",Books written by Robert Martin are shown in the results.,Medium,Regression,FR-03,,Not Executed
+TC-CAT-05,Book Catalogue and Search,"Search using a partial, lowercase keyword",The book 'Clean Code' exists in the catalogue.,"1. Open the home page.
+2. Type: clean in the search box.
+3. Press Enter or click the Search button.",The results include 'Clean Code'. Search is not case sensitive and matches part of a title.,Medium,"Regression, Automation Candidate",FR-03,,Not Executed
+TC-CAT-06,Book Catalogue and Search,Search for a book that does not exist,No book matches the keyword used below.,"1. Open the home page.
+2. Type: zzxxyy in the search box.
+3. Press Enter or click the Search button.",A 'No books found' message is shown. No error page appears.,Medium,Negative,FR-03,,Not Executed
+TC-DET-01,Book Catalogue and Search,View the details of a book from the catalogue,The catalogue contains at least one in-stock book.,"1. Open the book catalogue.
+2. Click the title of any book.","The book details page opens and shows the title, author, price, description, availability and an Add to Cart button.",High,"Smoke, Regression",FR-04,,Not Executed
+TC-DET-02,Book Catalogue and Search,View the details of an out-of-stock book,At least one book is marked out of stock.,"1. Open the book catalogue.
+2. Click the title of the out-of-stock book.",The details page shows the book as 'Out of Stock'. The Add to Cart button is disabled or hidden.,Medium,Negative,FR-04,,Not Executed
+TC-DET-03,Book Catalogue and Search,Open the details page of a book that does not exist,Book ID 99999 does not exist.,"1. Open the book details page address in the browser.
+2. Change the book ID in the address to 99999 and press Enter.",A friendly 'Book not found' message or page is shown. No system error or technical details are displayed.,Low,Negative,FR-04,,Not Executed
+TC-CRT-01,Shopping Cart,Add a book to the shopping cart,User is logged in. The cart is empty. 'Clean Code' is in stock.,"1. Open the details page of 'Clean Code'.
+2. Click Add to Cart.
+3. Open the shopping cart.","A confirmation message is shown. The cart contains 'Clean Code' with quantity 1 and the correct price, and the cart item count is updated.",High,"Smoke, Regression, Automation Candidate",FR-05,,Not Executed
+TC-CRT-02,Shopping Cart,Add the same book to the cart twice,User is logged in. The cart already contains one copy of 'Clean Code'.,"1. Open the details page of 'Clean Code'.
+2. Click Add to Cart again.
+3. Open the shopping cart.",The cart shows 'Clean Code' with quantity 2 (not two separate wrong entries) and the subtotal is doubled.,Medium,Regression,FR-05,,Not Executed
+TC-CRT-03,Shopping Cart,Increase the quantity of a book in the cart,User is logged in. The cart contains one copy of 'Clean Code'.,"1. Open the shopping cart.
+2. Change the quantity of 'Clean Code' from 1 to 3.
+3. Click Update Cart.",The quantity shows 3. The line total and the cart total are recalculated correctly.,High,"Regression, Automation Candidate",FR-05,,Not Executed
+TC-CRT-04,Shopping Cart,Enter an invalid quantity (zero or negative),User is logged in. The cart contains one copy of 'Clean Code'.,"1. Open the shopping cart.
+2. Change the quantity to 0 and click Update Cart.
+3. Change the quantity to -1 and click Update Cart.",The invalid quantity is not accepted and an error message is shown. The cart keeps its previous valid quantity and total.,Medium,Negative,FR-05,,Not Executed
+TC-CRT-05,Shopping Cart,Enter a quantity larger than the available stock,User is logged in. The cart contains a book that has only 5 copies in stock.,"1. Open the shopping cart.
+2. Change the quantity of that book to 50.
+3. Click Update Cart.",A message says the requested quantity is not available. The quantity is not set above the available stock.,Medium,Negative,FR-05,,Not Executed
+TC-CRT-06,Shopping Cart,Remove a book from the cart,User is logged in. The cart contains two different books.,"1. Open the shopping cart.
+2. Click Remove next to the first book.",The first book is removed and the other book stays in the cart. The cart total is recalculated.,High,"Regression, Automation Candidate",FR-05,,Not Executed
+TC-CHK-01,Checkout and Payment,Complete checkout with valid shipping and payment details,User is logged in. The cart contains one book. The payment method works with dummy/test card data.,"1. Open the shopping cart and click Checkout.
+2. Enter Name: Ali Khan, Address: House 12, Street 5, Karachi, Phone: 03001234567.
+3. Select card payment.
+4. Enter Card Number: 4111 1111 1111 1111, Expiry: 12/29, CVV: 123.
+5. Review the order summary.
+6. Click Place Order (Pay).","The payment is accepted, the order is placed and the user is taken to the order confirmation page.",High,"Smoke, Regression, Automation Candidate","FR-06, FR-07",,Not Executed
+TC-CHK-02,Checkout and Payment,Try to check out with an empty cart,User is logged in. The cart is empty.,"1. Open the shopping cart.
+2. Click Checkout (or open the checkout page address directly).",Checkout is blocked. A message such as 'Your cart is empty' is shown. No order can be placed.,High,"Negative, Regression",FR-06,,Not Executed
+TC-CHK-03,Checkout and Payment,Try to check out without being logged in,User is logged out and the cart contains at least one book (applies if guest carts are supported).,"1. Open the shopping cart.
+2. Click Checkout.","The user is asked to log in or register first. After logging in, the user continues to checkout and the cart is still intact.",High,"Negative, Regression","FR-06, FR-02",NFR-03,Not Executed
+TC-CHK-04,Checkout and Payment,Submit checkout with the shipping address left empty,User is logged in. The cart contains one book.,"1. Open the shopping cart and click Checkout.
+2. Leave the Address field empty and fill in the other fields.
+3. Enter valid dummy card details.
+4. Click Place Order (Pay).",A validation message appears for the missing address. The order is not placed.,Medium,Negative,FR-06,,Not Executed
+TC-CHK-05,Checkout and Payment,Pay with an invalid card number,User is logged in. The cart contains one book.,"1. Open the shopping cart and click Checkout.
+2. Enter valid shipping details.
+3. Enter Card Number: 1234 5678 9012 3456, Expiry: 12/29, CVV: 123.
+4. Click Place Order (Pay).",Payment is rejected with a message about the invalid card number. No order is created.,High,"Negative, Automation Candidate",FR-06,,Not Executed
+TC-CHK-06,Checkout and Payment,Pay with an expired card,User is logged in. The cart contains one book.,"1. Open the shopping cart and click Checkout.
+2. Enter valid shipping details.
+3. Enter Card Number: 4111 1111 1111 1111, Expiry: 01/23, CVV: 123.
+4. Click Place Order (Pay).",Payment is rejected with a message that the card has expired. No order is created.,High,Negative,FR-06,,Not Executed
+TC-CHK-07,Checkout and Payment,Payment is declined by the payment service,User is logged in. The cart contains one book. A dummy/test card that the payment sandbox declines is available.,"1. Open the shopping cart and click Checkout.
+2. Enter valid shipping details.
+3. Enter the dummy card that the payment sandbox declines.
+4. Click Place Order (Pay).",A payment failed message is shown. No order is created and no confirmation page appears. The cart items are kept so the user can try again.,High,"Negative, Regression","FR-06, FR-07",,Not Executed
+TC-CHK-08,Checkout and Payment,Order summary shows correct items and total,User is logged in. The cart contains 2 copies of Book A and 1 copy of Book B.,"1. Open the shopping cart and click Checkout.
+2. Enter valid shipping details.
+3. Review the order summary before paying.","The summary lists each book with quantity and price. The total equals the sum of price x quantity for all books (plus shipping or tax, if defined).",High,Regression,FR-06,,Not Executed
+TC-ORD-01,Order Confirmation,Order confirmation page after a successful payment,A successful order has just been placed (see TC-CHK-01).,"1. Complete a successful checkout.
+2. Look at the page shown after payment.","The confirmation page shows a success message, a unique order number, the ordered books with quantities, the total amount and the shipping address.",High,"Smoke, Regression, Automation Candidate",FR-07,,Not Executed
+TC-ORD-02,Order Confirmation,Cart is emptied after a successful order,A successful order has just been placed.,"1. Complete a successful checkout.
+2. Open the shopping cart.",The cart is empty and the cart item count shows 0.,High,Regression,"FR-07, FR-05",,Not Executed
+TC-ORD-03,Order Confirmation,Order confirmation email is sent,Applies only if email confirmation is part of FR-07. The test account uses a mailbox the tester can open.,"1. Complete a successful checkout.
+2. Open the customer's email inbox.","A confirmation email arrives with the same order number, books and total as the confirmation page.",Medium,Regression,FR-07,,Not Executed
+TC-NFR-01,"Usability, Accessibility and Security",Use the main workflow with the keyboard only,User is logged out.,"1. Using only Tab, Shift+Tab and Enter, open the login form and log in.
+2. Using only the keyboard, search for 'Clean Code' and open its details.
+3. Using only the keyboard, add the book to the cart.",All fields and buttons can be reached in a logical order and a visible focus indicator shows the active element. Every action works without a mouse.,Medium,Regression,"FR-02, FR-03, FR-05",NFR-06,Not Executed
+TC-NFR-02,"Usability, Accessibility and Security",Sensitive pages are served over HTTPS,A deployed build of the website is available.,"1. Open the registration page and check the browser address bar.
+2. Open the login page and check the address bar.
+3. Open the checkout page and check the address bar.",All three pages start with https:// and show the secure padlock. No browser security warning appears.,High,Regression,"FR-01, FR-02, FR-06",NFR-03,Not Executed
+TC-NFR-03,"Usability, Accessibility and Security",Password fields hide the typed characters,User is logged out.,"1. Open the registration page and type a password.
+2. Open the login page and type a password.",The characters are masked (shown as dots or stars) on both pages.,Medium,Regression,"FR-01, FR-02",NFR-03,Not Executed
+TC-NFR-04,"Usability, Accessibility and Security",Form fields have clear labels,User is logged out.,"1. Open the registration form and check each input field.
+2. Open the checkout form and check each input field.",Every input field has a clear visible label that tells the user what to enter.,Low,Regression,"FR-01, FR-06","NFR-05, NFR-06",Not Executed
