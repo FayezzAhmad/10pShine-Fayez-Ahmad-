@@ -105,3 +105,78 @@ Blocked cases were not executed, so 34 of the 37 executed cases passed (about 92
 - Microsoft Word: test plan
 - Testworthy: test case management, test run and execution report
 - GitHub: storing and submitting the assignment
+
+# Assignment 3 – Bug Reporting
+
+## Project Overview
+
+This assignment focuses on testing different demo websites, identifying bugs and reporting them using standard software testing practices.
+
+The purpose of this assignment is to understand how to identify functional issues, UI problems, validation errors, and usability issues in a website. All identified findings are documented in an Excel workbook using standard bug-reporting fields.
+
+## Websites Tested
+
+The following websites were included in the testing process:
+
+1. **ParaBank** – https://parabank.parasoft.com/parabank
+2. **OpenCart Demo** – https://demo.opencart.com/
+3. **OrangeHRM Demo** – https://opensource-demo.orangehrmlive.com/
+4. **Buggy Cars Rating** – https://buggy.justtestit.org/
+5. **TutorialsNinja / QAFOX** – https://tutorialsninja.com/demo/
+
+### Note About OpenCart and TutorialsNinja
+
+For this assignment, OpenCart and TutorialsNinja are treated as the same website/platform. The TutorialsNinja website uses the QAFOX name/branding. Therefore, findings from these two website names are grouped under the same OpenCart-based testing platform rather than treated as two completely separate applications.
+
+## Testing Activities
+
+The following activities were performed during website testing:
+
+- Exploring different website pages and sections.
+- Testing buttons, links, menus, and navigation.
+- Checking forms and input fields.
+- Testing login and profile-related functionality.
+- Checking search functionality.
+- Observing incorrect messages, unexpected behaviour, and display issues.
+- Identifying possible validation and usability problems.
+- Recording findings for further review.
+
+## Bug Report Documentation
+
+All findings are documented in an Excel workbook named:
+
+**Bug_Reports_and_Release_Notes.xlsx**
+
+The Bug Reports worksheet contains the following fields:
+
+1. Bug ID
+2. Title / Summary
+3. Description
+4. Steps to Reproduce
+5. Expected Result
+6. Actual Result
+7. Severity
+8. Priority
+9. Environment
+10. Status
+
+Each finding is assigned a unique Bug ID, along with its severity, priority, reproduction steps, and current status.
+
+## Release Notes
+
+A separate worksheet named **Release Notes** is included in the Excel workbook.
+
+It provides an overview of the reported findings, the affected website modules, severity levels, current status, and recommendations for further investigation.
+
+## Important Notes
+
+- The findings are based on manual testing and observations.
+- Some findings may require further investigation to confirm whether they are actual defects or intended website behaviour.
+- Severity and priority are preliminary assessments.
+- No claim is made that the reported issues have been fixed or verified by the website developers.
+
+## Conclusion
+
+This assignment provided practical experience in manual website testing and bug reporting. It helped develop an understanding of how to identify unexpected behaviour, document issues clearly, assign severity and priority, and prepare structured bug reports and release notes.
+
+The final Excel workbook contains the documented testing findings and release notes for the assignment.
