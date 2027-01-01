@@ -1,185 +1,93 @@
-# 10pShine-Fayez-Ahmad-
-# Requirement Analysis Assignment – Online Book Store
+
+# Daraz Website Automation Testing
 
 ## Project Overview
-This repository contains my Requirement Analysis Assignment for the 10Pearls Shine Internship.
 
-The project focuses on a proposed Online Book Store system that allows customers to browse books, search for specific titles, manage their shopping carts, and purchase books online.
+This project automates UI testing of the Daraz.pk website using Playwright and JavaScript.
 
-## Assignment Contents
-The Word document included in this repository covers:
+The purpose of this project is to test the search, filtering, product details and free shipping functionality of Daraz.
 
-1. Requirement Understanding
-2. User Expectations and Expected System Behaviour
-3. Functional Requirements
-4. Non-Functional Requirements
-5. User Stories
-6. Acceptance Criteria using Gherkin Syntax
-7. Sprint Planning
+## Technologies Used
 
-## Project Purpose
-The purpose of this assignment is to understand how software requirements are identified, documented, organized, and translated into user stories and acceptance criteria.
+- JavaScript
+- Node.js
+- Playwright
+- Visual Studio Code
 
-## Submitted By
-Fayez Ahmad
+## Project Structure
 
-## Internship
-10Pearls Shine Internship
-
-# Online Book Store
-# Test Plan and Test Cases Assignment- Online Book Store
-Software requirements and testing work for a proposed **Online Book Store**, completed as part of the **10Pearls Shine Internship**.
-
-The Online Book Store lets customers register, log in, browse and search for books, view book details, manage a shopping cart, pay for an order and receive an order confirmation.
-
-## Repository Structure
-
-```
-Online-Book-Store/
-├── Assignment-1/
-│   └── Requirement_Analysis.docx
-├── Assignment-2/
-│   ├── Test_Plan.docx
-│   ├── Test_Cases_Export.csv
-│   ├── Test_Execution_Report.pdf
-│   └── test-run-2012-results.json
+Assignment 5/
+│
+├── pages/
+│   ├── HomePage.js
+│   ├── SearchResultsPage.js
+│   └── ProductPage.js
+│
+├── tests/
+│   └── daraz.spec.js
+│
+├── utils/
+│   └── helpers.js
+│
+├── playwright.config.js
+├── package.json
 └── README.md
-```
 
-## Assignment 1: Requirement Analysis
+## Test Cases
 
-Defines the requirements for the system: functional requirements (FR-01 to FR-07), non-functional requirements (NFR-01 to NFR-07), user stories and acceptance criteria.
+### Test 1: Search, Filter and Open Product
 
-## Assignment 2: Test Plan and Test Cases
+- Open Daraz.pk.
+- Search for Electronics.
+- Apply AutoJin brand filter.
+- Apply price filter between Rs. 500 and Rs. 5000.
+- Verify that products are available.
+- Open a product and verify its details page.
 
-Uses the Assignment 1 requirements as the basis for manual software testing.
+### Test 2: Verify Free Shipping
 
-| File | Description |
-|---|---|
-| `Test_Plan.docx` | High-level test plan: introduction, scope, objectives, environment, testing types, entry and exit criteria, risks and assumptions, deliverables |
-| `Test_Cases_Export.csv` | The 39 test cases with ID, steps, expected results, status and mapped functional requirements (see note below on how it was produced) |
-| `Test_Execution_Report.pdf` | Test Run Summary Report downloaded from Testworthy |
-| `test-run-2012-results.json` | Raw run results exported from Testworthy (source of the statuses in the CSV) |
+- Open a Daraz product with free shipping.
+- Locate the Standard Delivery option.
+- Verify that the Free Shipping option is visible.
 
-### Functional requirements covered
+## Page Object Model
 
-| ID | Requirement |
-|---|---|
-| FR-01 | User Registration |
-| FR-02 | User Login and Authentication |
-| FR-03 | Book Browsing and Searching |
-| FR-04 | View Book Details |
-| FR-05 | Shopping Cart Management |
-| FR-06 | Checkout and Payment Processing |
-| FR-07 | Order Confirmation |
+The project uses the Page Object Model (POM) to separate page interactions from test cases.
 
-### Test suites in Testworthy
+- HomePage.js handles homepage navigation and product searching.
+- SearchResultsPage.js handles product filtering and selection.
+- ProductPage.js handles product page navigation and shipping verification.
 
-1. User Registration and Login
-2. Book Catalogue and Search
-3. Shopping Cart
-4. Checkout and Payment
-5. Order Confirmation
-6. Usability, Accessibility and Security
+## Reusable Utilities
 
-Each test case has a priority (High, Medium, Low) and a type (Smoke, Regression, Negative, Automation Candidate), and is mapped to one or more functional requirements.
+The helpers.js file contains reusable functions for:
 
-### Execution summary
+- Locating product cards.
+- Verifying product count.
+- Verifying free shipping availability.
 
-Test run: *Online Book Store - Simulated Execution Run 1*
+## Installation
 
-| Total | Passed | Failed | Blocked |
-|---|---|---|---|
-| 39 | 34 | 3 | 2 |
+Install project dependencies:
 
-Blocked cases were not executed, so 34 of the 37 executed cases passed (about 92%). Testworthy shows a success rate of 87.2%, because it counts all 39 cases.
+npm install
 
-### Important notes
+Install Playwright browsers:
 
-- **Simulated execution.** The Online Book Store is a proposed system and no working application exists. The test run and results are a **simulated, documented exercise**, not results from testing a real application. Failures and blocked cases are placeholders (defect references use `SIM-xx`), not real defects.
-- **CSV file.** Testworthy offered no CSV download on this account, only a JSON export of the run results. `Test_Cases_Export.csv` was produced by converting that JSON export and adding the test steps, expected results and requirement mapping from the project's test cases.
-- **Execution report.** The report generated by Testworthy lists only the first 20 test cases and shows "No Data" for its completion and status summary sections. The complete per-case results are in `Test_Cases_Export.csv` and `test-run-2012-results.json`.
+npx playwright install
 
-## Tools Used
+## Running Tests
 
-- Microsoft Word: test plan
-- Testworthy: test case management, test run and execution report
-- GitHub: storing and submitting the assignment
+Run all tests:
 
-# Assignment 3 – Bug Reporting
+npx playwright test
 
-## Project Overview
+Run Daraz tests in headed mode:
 
-This assignment focuses on testing different demo websites, identifying bugs and reporting them using standard software testing practices.
+npx playwright test tests/daraz.spec.js --project=chromium --headed
 
-The purpose of this assignment is to understand how to identify functional issues, UI problems, validation errors, and usability issues in a website. All identified findings are documented in an Excel workbook using standard bug-reporting fields.
+## Test Report
 
-## Websites Tested
+To view the HTML test report:
 
-The following websites were included in the testing process:
-
-1. **ParaBank** – https://parabank.parasoft.com/parabank
-2. **OpenCart Demo** – https://demo.opencart.com/
-3. **OrangeHRM Demo** – https://opensource-demo.orangehrmlive.com/
-4. **Buggy Cars Rating** – https://buggy.justtestit.org/
-5. **TutorialsNinja / QAFOX** – https://tutorialsninja.com/demo/
-
-### Note About OpenCart and TutorialsNinja
-
-For this assignment, OpenCart and TutorialsNinja are treated as the same website/platform. The TutorialsNinja website uses the QAFOX name/branding. Therefore, findings from these two website names are grouped under the same OpenCart-based testing platform rather than treated as two completely separate applications.
-
-## Testing Activities
-
-The following activities were performed during website testing:
-
-- Exploring different website pages and sections.
-- Testing buttons, links, menus, and navigation.
-- Checking forms and input fields.
-- Testing login and profile-related functionality.
-- Checking search functionality.
-- Observing incorrect messages, unexpected behaviour, and display issues.
-- Identifying possible validation and usability problems.
-- Recording findings for further review.
-
-## Bug Report Documentation
-
-All findings are documented in an Excel workbook named:
-
-**Bug_Reports_and_Release_Notes.xlsx**
-
-The Bug Reports worksheet contains the following fields:
-
-1. Bug ID
-2. Title / Summary
-3. Description
-4. Steps to Reproduce
-5. Expected Result
-6. Actual Result
-7. Severity
-8. Priority
-9. Environment
-10. Status
-
-Each finding is assigned a unique Bug ID, along with its severity, priority, reproduction steps, and current status.
-
-## Release Notes
-
-A separate worksheet named **Release Notes** is included in the Excel workbook.
-
-It provides an overview of the reported findings, the affected website modules, severity levels, current status, and recommendations for further investigation.
-
-## Important Notes
-
-- The findings are based on manual testing and observations.
-- Some findings may require further investigation to confirm whether they are actual defects or intended website behaviour.
-- Severity and priority are preliminary assessments.
-- No claim is made that the reported issues have been fixed or verified by the website developers.
-
-## Conclusion
-
-This assignment provided practical experience in manual website testing and bug reporting. It helped develop an understanding of how to identify unexpected behaviour, document issues clearly, assign severity and priority, and prepare structured bug reports and release notes.
-
-The final Excel workbook contains the documented testing findings and release notes for the assignment.
-
-
-
+npx playwright show-report
